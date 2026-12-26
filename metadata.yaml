@@ -1,0 +1,6 @@
+name: context_steward
+display_name: 上下文管家
+desc: 自动精简历史 base64 图片，并按 token 预算把较早对话滚动压缩为前情摘要、完整保留近期原话，防止长上下文导致模型请求上传超时
+version: 1.0.0
+author: lccxxde-bit
+repo: "https://github.com/lccxxde-bit/astrbot_plugin_context_steward"
