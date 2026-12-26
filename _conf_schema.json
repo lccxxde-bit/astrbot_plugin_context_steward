@@ -1,0 +1,72 @@
+{
+  "enabled": {
+    "description": "启用上下文管家（历史图片精简 + 超长上下文滚动压缩）",
+    "type": "bool",
+    "default": true
+  },
+  "enable_private": {
+    "description": "在私聊会话生效",
+    "type": "bool",
+    "default": true
+  },
+  "enable_group": {
+    "description": "在群聊会话生效",
+    "type": "bool",
+    "default": true
+  },
+  "umo_whitelist": {
+    "description": "指定只对这些会话 UMO 生效（如 qq-bot:FriendMessage:123456，留空列表则不限制，按上面私聊/群聊开关执行）",
+    "type": "list",
+    "default": []
+  },
+  "keep_recent_images": {
+    "description": "历史上下文中最多保留最近几张原图（当前消息新发的图不受影响，始终完整保留）",
+    "type": "int",
+    "default": 3
+  },
+  "max_kept_image_mb": {
+    "description": "历史上下文中保留图片的 base64 总大小上限（MB），超出则从最早的保留图继续剔除",
+    "type": "float",
+    "default": 2.0
+  },
+  "image_placeholder": {
+    "description": "被剔除的历史图片替换成的占位文字",
+    "type": "string",
+    "default": "[历史图片]"
+  },
+  "max_context_tokens_est": {
+    "description": "估算上下文超过该 token 数时，触发把窗口外的旧对话折叠为前情摘要",
+    "type": "int",
+    "default": 48000
+  },
+  "keep_recent_turns": {
+    "description": "触发折叠时，完整保留最近多少组对话原话（每组从一条 user 消息起算，内部工具调用链不会被拆开）",
+    "type": "int",
+    "default": 20
+  },
+  "enable_summary": {
+    "description": "折叠旧对话时是否先调用模型生成滚动前情摘要（关闭或调用失败时退回保留已有摘要+直接截断最旧片段）",
+    "type": "bool",
+    "default": true
+  },
+  "summary_provider_id": {
+    "description": "摘要专用模型 provider id。留空则自动跟随当前会话主模型（推荐：以后主模型换 K3.2 Flash 时自动跟着换）；需要单独指定摘要模型时再填写",
+    "type": "string",
+    "default": ""
+  },
+  "summary_max_chars": {
+    "description": "要求摘要控制的最大字数",
+    "type": "int",
+    "default": 1500
+  },
+  "max_summary_input_chars": {
+    "description": "单次摘要请求允许的最大输入字符数（纯文本、不含图片），超出部分留到下一轮渐进压缩",
+    "type": "int",
+    "default": 120000
+  },
+  "summary_timeout_seconds": {
+    "description": "单次摘要请求超时时间（秒），超时后自动退回截断兜底，不影响主对话继续回复",
+    "type": "int",
+    "default": 60
+  }
+}
